@@ -1,0 +1,138 @@
+# Explain the difference between var, let, and const. Provide examples of scope differences?
+--> var is functional scoped, while let and const are block scoped, and var is hoisted while let and const are not hoisted
+
+//===== Var =====
+function a() {
+  var b = 10;
+
+  console.log(b); // output = 10
+
+  b = 20
+
+  console.log(b) // output = 20
+
+  var b = 40
+
+  console.log(b) // output = 40
+
+}
+a();
+console.log(b); // Error, not defined
+
+// ==== Let ====
+{
+  let c = 30;
+  console.log(c); output = 30
+
+  c = 20
+  console.log(c); output = 20
+
+  let c = 40; // Error
+}
+console.log(c) // Error
+
+// ==== Const ====
+
+{
+    const a = 20;
+
+    console.log(a) // output = 20
+
+    a = 30 // Error
+
+    const a = 40 // Error
+}
+
+console.log(a) // Error
+
+# What is event delegation in JavaScript? Why is it useful?
+--> Event delegation in Javascript is a technique where we bind a single event handler to the parent and then delegate it to the child elements 
+--> It is useful because it saves us time , because instead we have to define event for each of the child members also
+
+# What is the difference between == and === in JavaScript? Why is one preferred over the other?
+--> in the case of ==, the value should be equal but in case of === the value as well as the type should be equal
+
+let a = 10;
+let b = "10";
+
+console.log(a == b); // output =  true
+console.log(a === b); // output =  false
+
+# What are Promises and async/await? Show how to handle errors properly in both.
+--> Promises and async await are the functions used in asynchronous programming
+--> a Promise has three stages, success, failure, pending
+--> similar to promises the async await function are used whenever we want to have a asynchronous operation, like initiating a request to the backend to fetch some data 
+--> we use try and catch methods to handle errors in the promises and async await
+
+# What is event loop in JavaScript? Explain the difference between microtasks and macrotasks with an example?
+
+--> Event loop --> The concept of event loop in javascript overlooks the asynchronous operations in the application so that they will execute in the non blocking input output order
+
+--> We create promises and then fetch the data from the backend the javascript then stores out callback function in a queue called callback queue, when the data arrives from backend the event loop check if the system is ready to take the data, and not currently in middle of the operation, until then all the callback stored in the callback queue, called event loop
+
+--> microtasks = 
+
+--> macrotasks = 
+
+# What are closures? Write a simple function demonstrating closure.
+
+--> closure is a function that has access to the variables defined in its parent function
+
+function parent() {
+  let a = 10;
+  function child() {
+    console.log(a);
+  }
+  return child;
+}
+let closure = parent();
+closure();
+
+# How does the this keyword work in different contexts (global, object, class, arrow function)?
+
+--> this keyword , is used to define the current object in the class based components , when ever we call a constructor in a class, we use his key word,
+to refer to the current object that the constructor is making
+
+class Student{
+    let name;
+    let age;
+
+    // Student Constructor, using this keyword
+    Student(name, age){
+        name = this.name;
+        age = this.age;
+    }
+}
+
+
+# Explain hoisting with an example for both functions and variables
+
+// Hoisting --> the process of moving the declaration of functions and variables at the top the scope
+
+// Hoisting in the variables
+function a(){
+    console.log(var) // output = 20
+    var b = 20;
+}
+// Hoisting in the functions 
+function a(){
+
+    console.log("Function a is called")
+
+    function b(){
+        console.log("Function b is called")
+    }
+}
+
+// output = b is called then a is called
+
+# How does JavaScript memory management work? Explain garbage collection briefly.
+
+--> memory management is the process of allocating and reallocation of memory to the current running function in the system
+--> While garbage collection is the process of relocating the freed memory once the program is completed 
+
+--> In javascript the memory management works 
+
+
+
+
